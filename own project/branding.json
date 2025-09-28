@@ -1,0 +1,12 @@
+{
+  "brand": {
+    "organizationName": "MindEase",
+    "slogan": "Your Personal AI Mental Wellness Assistant",
+    "logo": {
+      "title": "https://raw.githubusercontent.com/example/logo.png"
+    },
+    "chatbot": {
+      "avatar": "https://raw.githubusercontent.com/example/avatar.png"
+    }
+  }
+}

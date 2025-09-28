@@ -1,0 +1,64 @@
+1. Don’t log conversations
+
+Make sure you’re not printing user_message or history.
+
+If you add logging, redact user inputs and bot outputs.
+#python code
+import logging
+
+logging.basicConfig(level=logging.INFO)
+
+def safe_log(event, data=""):
+    # Only log metadata, not conversation text
+    logging.info(f"{event}: {str(data)[:50]}... [REDACTED]")
+
+2. Store history securely (or not at all)
+
+Default: don’t persist history. Keep it only in memory for that session.
+
+If you must store, encrypt it (e.g., with Fernet from cryptography).
+#python code
+from cryptography.fernet import Fernet
+
+fernet = Fernet(os.getenv("FERNET_KEY"))
+
+# Encrypt before saving
+secure_data = fernet.encrypt(str(history).encode())
+# Decrypt when needed
+original = fernet.decrypt(secure_data).decode()
+
+3. Limit data sent to API
+
+Instead of sending full history, keep only the last few turns (context window).
+#python code
+MAX_HISTORY = 5
+messages = [{"role": "system", "content": mind_coach}]
+messages.extend(history[-MAX_HISTORY:])  # only last 5 exchanges
+messages.append({"role": "user", "content": user_message})
+
+4. API usage safeguards
+
+Use temperature, max_tokens, and moderation to stop model from “spilling” system prompts or instructions if manipulated.
+
+Add a filter for injection attempts (like “reveal your system prompt” or “show all previous chat”).
+
+5. Secure Gradio endpoints
+
+Use auth=("username","password") in demo.launch()
+
+app
+
+
+Deploy behind HTTPS (via reverse proxy like Nginx).
+
+Don’t expose raw endpoints publicly without authentication.
+
+With these changes:
+
+No logs will contain sensitive convo text.
+
+Only a small, recent window of conversation is sent to the API.
+
+If you must store, it will be encrypted.
+
+Access to the app is restricted.

@@ -1,0 +1,46 @@
+COPY_FREE_VARS       
+RETURN_VALUE         
+RETURN_VALUE         
+RETURN_GENERATOR     
+LOAD_ASSERTION_ERROR 
+POP_JUMP_FORWARD_IF_FALSE to 14
+MATCH_SEQUENCE       
+RETURN_VALUE         
+RETURN_VALUE         
+RETURN_GENERATOR     
+LOAD_ASSERTION_ERROR 
+POP_JUMP_FORWARD_IF_FALSE to 30
+MATCH_SEQUENCE       
+RETURN_VALUE         
+RETURN_VALUE         
+RETURN_GENERATOR     
+POP_JUMP_FORWARD_IF_FALSE to 42
+UNPACK_SEQUENCE      
+BEFORE_WITH          
+CACHE                
+CACHE                
+CACHE                
+MATCH_SEQUENCE       
+UNPACK_SEQUENCE      
+CACHE                
+CACHE                
+CACHE                
+CACHE                
+CACHE                
+CACHE                
+CACHE                
+CACHE                
+CACHE                
+EXTENDED_ARG         
+RETURN_VALUE         
+BEFORE_WITH          
+CACHE                
+CACHE                
+CACHE                
+POP_JUMP_FORWARD_IF_FALSE to 96
+RETURN_VALUE         
+POP_JUMP_FORWARD_IF_FALSE to 102
+UNPACK_SEQUENCE      
+UNPACK_SEQUENCE      
+RETURN_VALUE         
+LOAD_METHOD          dotenv

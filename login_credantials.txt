@@ -1,0 +1,60 @@
+Option 1: Built-in Gradio Authentication
+
+Gradio already supports HTTP Basic Auth:
+# app.py
+if __name__ == "__main__":
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=7860,
+        auth=("admin", "mypassword"),  # single user
+        # OR multiple users:
+        # auth=[("user1", "pass1"), ("user2", "pass2")]
+        share=False
+    )
+
+This prompts users with a login popup before they can use your model.
+Easiest way, good for prototypes
+
+Option 2: Use .env for Credentials (Safer than hardcoding)
+
+Instead of putting the password directly in code:
+# .env file
+APP_USERNAME=admin
+APP_PASSWORD=supersecret123
+
+# app.py
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+username = os.getenv("APP_USERNAME")
+password = os.getenv("APP_PASSWORD")
+
+if __name__ == "__main__":
+    demo.launch(auth=(username, password))
+
+Credentials hidden from code.
+Can rotate easily.
+
+Option 3: Database-based User Login (More Professional)
+
+If you expect multiple users:
+
+Create a database table users (username, password_hash).
+
+Use something like bcrypt to hash passwords.
+
+Verify credentials when users log in.
+import bcrypt
+
+# Hash a password (store this in DB)
+hashed_pw = bcrypt.hashpw("mypassword".encode(), bcrypt.gensalt())
+
+# Check login
+if bcrypt.checkpw(input_password.encode(), hashed_pw):
+    print("Login successful")
+else:
+    print(" Wrong password")
+
+then connect this with a custom login UI in Gradio before launching the chatbot.
+
